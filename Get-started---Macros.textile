@@ -101,7 +101,7 @@ Ref: http://www.catonmat.net/blog/derivation-of-ycombinator/
                                               (list f))
                                        (list x)))))))))
 
-
+; Calculate the length of a list.
 (apply 
  (apply (fun y 1) 
         (list 
@@ -115,4 +115,4 @@ Ref: http://www.catonmat.net/blog/derivation-of-ycombinator/
 ; 4
 </pre>
 
-A Y combinator let anonymous function to call it self. I think.
+A Y combinator let anonymous function call it self. With the help of an argument, which is itself.
