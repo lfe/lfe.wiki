@@ -1,0 +1,5 @@
+This page contains suggestions for new things for LFE. Please comment.
+
+- Automatically convert atoms with '-' in LFE to '_' in Erlang. This would make most Erlang functions look much more lispy. So what in LFE would look like list-to-atom would really be list_to_atom and we could write (list-to-atom x). If you explicitly wanted a '-' in the atom you could quote it like atom\-with\-hyphens.
+
+I think it woul make LFE look much better, but would be confusing?
