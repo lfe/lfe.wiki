@@ -68,3 +68,31 @@ cat > Makefile
 Get Makefile from http://gist.github.com/96186
 
 <script src="http://gist.github.com/96186.js"></script>
+
+<pre>
+cat > src/hello.lfe
+
+(defmodule hello
+  (export (start 0)))
+
+(defun mylen (l)
+    (if (== l ()) 0
+        (+ 1 (mylen (cdr l)))))
+
+(defun start ()
+  (: io format '"Lfe is of length ~p~n" (list (mylen '"Lfe"))))
+</pre>
+
+All files in place. Now we need to compile and then run.
+
+<pre>
+make
+make repl
+Erlang (BEAM) emulator version 5.6.5 [source] [smp:2] [async-threads:0] [kernel-poll:false]
+
+LFE Shell V5.6.5 (abort with ^G)
+> (: hello start)
+Lfe is of length 3
+ok
+> 
+</pre>
