@@ -68,11 +68,13 @@ h2. Code walking macros
      (cons (if (== head from) to head) 
            (replace from to tail)))))
 
+; replace self with adefun in syntax tree.
 (defmacro adefun
   ((fn . (args . es))
    (let ((new_es (replace 'self fn es)))
    `(defun ,fn ,args ,@new_es))))
 
+; A function that call it self without using it's function name.
 (adefun sd (x) 
         (if (== x 0) 
             '()
@@ -83,3 +85,34 @@ h2. Code walking macros
 </pre>
 
 Codewalking change the syntax tree.
+
+h2. Y combinator
+
+Ref: http://www.catonmat.net/blog/derivation-of-ycombinator/
+
+<pre>
+(defun y (le)
+  (apply (lambda (f) (apply f 
+                            (list f)))
+         (list (lambda (f)
+                 (apply le 
+                        (list (lambda (x) 
+                                (apply (apply f 
+                                              (list f))
+                                       (list x)))))))))
+
+
+(apply 
+ (apply (fun y 1) 
+        (list 
+         (lambda (len)
+           (lambda (lis)
+             (if (== lis '())
+               0
+               (+ 1 (apply len (list  (tl lis)))))))))
+(list '('a 'b 'c 'd)))
+
+; 4
+</pre>
+
+A Y combinator let anonymous function to call it self. I think.
