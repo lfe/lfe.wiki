@@ -86,13 +86,24 @@ src/hello.lfe
 All files in place. Now we need to compile and then run.
 
 <pre>
-make
-make repl
+$ make
+$ make repl
 Erlang (BEAM) emulator version 5.6.5 [source] [smp:2] [async-threads:0] [kernel-poll:false]
 
 LFE Shell V5.6.5 (abort with ^G)
 > (: hello start)
 Lfe is of length 3
 ok
-> 
+> (halt)
+$
+</pre>
+
+or from the shell:
+
+<pre>
+$ erl -pa ebin -s hello start -s erlang halt
+Erlang (BEAM) emulator version 5.6.5 [source] [smp:2] [async-threads:0] [kernel-poll:false]
+
+Lfe is of length 3
+$
 </pre>
