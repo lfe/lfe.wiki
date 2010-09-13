@@ -1,4 +1,5 @@
 If your Lisp is a bit rusty, then perhaps this "book":http://www.gigamonkeys.com/book/ can get you up to speed.
+Then you can continue with "OnLisp":http://www.paulgraham.com/onlisptext.html and finally with "LetOverLambda":http://letoverlambda.com/index.cl
 
 h2. Install LFE
 
