@@ -74,7 +74,7 @@ h2. Code walking macros
    (let ((new_es (replace 'self fn es)))
    `(defun ,fn ,args ,@new_es))))
 
-; A function that call it self without using it's function name.
+; A function that call it self without using its function name.
 (adefun sd (x) 
         (if (== x 0) 
             '()
@@ -115,4 +115,4 @@ Ref: http://www.catonmat.net/blog/derivation-of-ycombinator/
 ; 4
 </pre>
 
-A Y combinator let anonymous function call it self. With the help of an argument, which is itself.
+A Y combinator let anonymous function call itself. With the help of an argument, which is itself.
