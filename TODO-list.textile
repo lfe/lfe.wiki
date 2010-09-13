@@ -1,0 +1,5 @@
+This is a list of things which should probably be done!
+
+- Move the Emacs lfe-mode.elc file out of sources into a better dir.
+
+- A better interface to the LFE i/o functions.
