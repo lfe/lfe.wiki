@@ -1,7 +1,7 @@
 h2. Install LFE
 
 <pre>
-  git clone\t git://github.com/rvirding/lfe.git
+  git clone git://github.com/rvirding/lfe.git
   cd lfe
   make
 </pre>
