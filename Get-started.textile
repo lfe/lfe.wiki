@@ -72,6 +72,10 @@ Paste in the Makefile.
 
 <script src="http://gist.github.com/96186.js"></script>
 
+or an alternate approach is to use straing erlang escript to build (the above Makefile I created a while ago fails to build now for me [Tim Dysinger] on newest LFE & Erlang)
+
+<script src="http://gist.github.com/224242.js"></script>
+
 src/hello.lfe
 
 <pre>
