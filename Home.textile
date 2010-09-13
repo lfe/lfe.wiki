@@ -4,3 +4,5 @@ Welcome to the lfe wiki!
 * [[Emacs setup]]
 * [[TODO list]]
 * [[Suggestions]]
+
+For discussions about on and around LFE there is also a Google group "Lisp Flavoured Erlang":http://groups.google.se/group/lisp-flavoured-erlang .
