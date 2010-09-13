@@ -60,7 +60,6 @@ Create project structure.
 
 <pre>
 mkdir -p myproject/src
-mkdir -p myproject/ebin
 cd myproject
 cat > Makefile
 </pre>
@@ -75,12 +74,12 @@ src/hello.lfe
 (defmodule hello
   (export (start 0)))
 
-(defun mylen (l)
+(defun len (l)
     (if (== l ()) 0
-        (+ 1 (mylen (cdr l)))))
+        (+ 1 (len (cdr l)))))
 
 (defun start ()
-  (: io format '"Lfe is of length ~p~n" (list (mylen '"Lfe"))))
+  (: io format '"Lfe is of length ~p~n" (list (len '"Lfe"))))
 </pre>
 
 All files in place. Now we need to compile and then run.
