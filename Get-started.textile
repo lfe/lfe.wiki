@@ -52,3 +52,37 @@ Re-compile the module and make sure it is loaded, then run it:
   4> hello:len([1,2,3,4]).       
   4
 </pre>
+
+
+h2. First project
+
+<pre>
+mkdir -p myproject/src
+mkdir -p myproject/ebin
+cd myproject
+cat > Makefile
+</pre>
+
+<pre>
+LFE_SRC   := $(wildcard src/*.lfe)
+LFE_BEAM  := $(LFE_SRC:src/%.lfe=ebin/%.beam)
+
+INCL_DIRS := $(wildcard deps/*/include) include
+EBIN_DIRS := $(wildcard deps/*/ebin) ebin
+
+FLAGS     := -noshell -noinput $(INCL_DIRS:%=-I %) $(EBIN_DIRS:%=-pa %)
+OPTIONS   := {outdir,"ebin"}
+
+compile: $(LFE_BEAM)
+
+ebin/%.beam: src/%.lfe
+        @mkdir -p ebin
+        @erl $(FLAGS) -eval \
+        'case lfe_comp:file("$<",[report,$(OPTIONS)]) of error -> halt(1); _ -> halt(0) end.'
+
+repl:
+        @erl $(FLAGS) -s lfe_boot start
+
+clean:
+        @rm -rf $(LFE_BEAM) *.dump
+</pre>
