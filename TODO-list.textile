@@ -10,3 +10,11 @@ This is a list of things which should probably be done!
 
 ----
 Wiki Todo List
+
+faq
+
+pattern-matching
+
+macro
+
+gensym
