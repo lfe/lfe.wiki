@@ -6,12 +6,20 @@ I think it would make LFE look much better, but would be confusing?
 
 h2. Doc strings
 
+<pre>
+<code>
      (defun foo (x) 
          "Bla bla...."
          (progn  ...etc  ))
+</code>
+</pre>
 
 In the generated beam module, two functions *function_docs/0* and *function_docs/1* would be added.
 On calling them they would return:
 
+<pre>
+<code>
     M:function_docs()  =>  [foo]    % a list of functions that have a doc string
     M:function_docs(foo)  => "Bla bla...."
+</code>
+</pre>
