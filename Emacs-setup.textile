@@ -1,0 +1,9 @@
+Put the following in your *~/.emacs*:
+
+<pre>
+  ;; lfe-mode
+  (defvar lfe-dir (concat (getenv "HOME") "/git/lfe/src"))
+  (setq load-path (cons lfe-dir load-path))
+  (autoload 'lfe-mode "lfe-mode" nil t)
+  (add-to-list 'auto-mode-alist '("\\.lfe$" . lfe-mode))
+</pre>
