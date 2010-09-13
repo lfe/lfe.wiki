@@ -27,22 +27,59 @@ ok
 > (halt)
 </pre>
 
-h2. Second macro
-
+h2. Anaphoric macros
 
 <pre>
-(defmodule cl
-  (import (from io (format 1)(format 2)))
-  (export all))
+(defmodule anaphoric
+  (export (start 0)))
 
-(defmacro + 
-  ('() 0)
-  ((e . '()) e)
-  ((e . es) `(: erlang + ,e (+ ,@es))))
+(defmacro aif 
+  ((test . (a . '()))
+   `(let ((it ,test))
+      (case it 
+        ('true (progn ,a))
+        (_ it))))
+  ((test . (a . (b . '())))
+  `(let ((it ,test))
+     (case it 
+       ('true (progn ,a))
+       (_ (progn ,b))))))
 
-(defun start ()
-  (format '"~p ~n" (list (+)))
-  (format '"~p ~n" (list (+ 5)))
-  (format '"~p ~n" (list (+ 1 2)))
-  (format '"~p ~n" (list (+ (- 5 2) (- 5 2) (- 5 2)))))
+(defun start () 
+  (: lists map (lambda (x) (aif x 10))  (list 1 'true 3)))
+
+;> (1 10 3)
 </pre>
+Anaphoric macros capture a some value so we don't need to calculate it twice. 
+
+h2. Codewalking macros
+
+<pre>
+(defmodule codewalk
+  (export (start 0)))
+
+(eval-when-compile
+  (defun replace
+    ((_ _ '()) '())
+    ((from to (head . tail)) (when (is_list head))
+     (cons (replace from to head) 
+           (replace from to tail)))
+    ((from to (head . tail)) 
+     (cons (if (== head from) to head) 
+           (replace from to tail)))))
+
+(defmacro adefun
+  ((fn . (args . es))
+   (let ((new_es (replace 'self fn es)))
+   `(defun ,fn ,args ,@new_es))))
+
+(adefun sd (x) 
+        (if (== x 0) 
+            '()
+            (cons x (self (- x 1)))))
+
+;> (sd 10)
+;(10 9 8 7 6 5 4 3 2 1)  
+</pre>
+
+Codewalking change the syntax tree before executing.
