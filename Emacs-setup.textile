@@ -2,6 +2,7 @@ Put the following in your *~/.emacs*:
 
 <pre>
   ;; lfe-mode
+  ;; Set lfe-dir to point to where the lfe sources are.
   (defvar lfe-dir (concat (getenv "HOME") "/git/lfe/src"))
   (setq load-path (cons lfe-dir load-path))
   (autoload 'lfe-mode "lfe-mode" nil t)
