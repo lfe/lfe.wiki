@@ -38,6 +38,58 @@ The second is too use the @macroexpand-1@, @macroexpand@ and @macroexpand-all@ b
 
 As far as I know these are the only ways of debugging macros, but someone else may have arrived at a better solution. :-)
 
+h3. Painful debugging
+
+One strategy is to always aim for the simplest macro that will work.
+
+h4. Step 1: Simplest possible working macro.
+
+<pre>
+(defmacro add100 (x) 
+  100)
+</pre>
+
+h4. Step 2: Make sure the result is getting out with io:format.
+
+<pre>
+(defun start ()
+  (: io format '"~p~n" (list (add100 (+ 1 2))))
+
+100
+</pre>
+
+h4. Step 3: Add the smallest possible code toward the goal.
+
+<pre>
+(defmacro add100 (x)
+  `(100 + ,x))            ; FAIL!
+</pre>
+
+h4. Step 4: If error, quote['] the macro.
+
+<pre>
+(defmacro add100 (x)
+  `'(100 + ,x))
+</pre>
+
+It will stop the evaluation at the quote, printing out:
+
+[100,'+',['+',1,2]]
+
+
+h4. Step 5: Analyzing...
+
+It should be ['+',100,['+',1,3]] so I change the macro and remove the quote.
+
+<pre>
+(defmacro add100 (x)
+  `(+ 100 ,x))
+
+103
+</pre>
+
+Success!
+
 
 h2. Code walking macros
 
@@ -111,13 +163,13 @@ Create a shell script in your top LFE dir and name it *run*, like:
 <pre>
 #!/bin/bash
 
-function run {
+function send {
     screen -X stuff "$1"
     sleep 0.02
 }
 
-run $"$(cat myhistory)"
-run $'\n'
+send $"$(cat myhistory)"
+send $'\n'
 </pre>
 
 Then add to your *~/.emacs*:
