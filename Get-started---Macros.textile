@@ -28,6 +28,16 @@ ok
 </pre>
 
 
+h2. Debugging macros
+
+There are two ways to debug macros in the current system.
+
+The first is to use the @to_exp@ option when compiling. This generates a source file with *all* macros expanded, just as it is passed into the compiler proper. So calling @(c '"foo.lfe" '(to_exp))@ will generate a file *foo.expand* with the expanded forms. This is a very heavy blunt instrument with very little control but it does show what the macros expand into.
+
+The second is too use the @macroexpand-1@, @macroexpand@ and @macroexpand-all@ builtin shell functions (see *lfe_shell.txt*). You first slurp in the file containing the macros and then explicitly expand expressions using the macros. This gives better control but can be a bit tedious.
+
+As far as I know these are the only ways of debugging macros, but someone else may have arrived at a better solution. :-)
+
 
 h2. Code walking macros
 
