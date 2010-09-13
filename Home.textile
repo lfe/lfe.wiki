@@ -2,3 +2,5 @@ Welcome to the lfe wiki!
 
 * [[Get started]]
 * [[Emacs setup]]
+* [[TODO list]]
+* [[Suggestions]]
