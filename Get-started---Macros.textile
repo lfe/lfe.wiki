@@ -1,5 +1,25 @@
 This part is based on the "Get started" page. If you have created a folder and a make file we can start trying out some basic macros. After you read through this page you will have a picture of how to develop macros with Lfe.
 
+
+h2. First macro
+
+Create a file named *hello.lfe* and type in:
+
+<pre>
+(defmodule hello
+  (import (from io (format 1)(format 2)))
+  (export (start 0)))
+
+(defun start ()
+  (macrolet ((f (args `(format ,@args))))
+    (format '"Hello World~n")
+    (f '"Hello Macro~n")))
+</pre>
+
+Output
+<pre>Hello World
+Hello Macro</pre>
+
 * slurp 
 * macroexpand example
 * ,@
