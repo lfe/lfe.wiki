@@ -1,3 +1,4 @@
 Welcome to the lfe wiki!
 
-[[Get started]]
+* [[Get started]]
+* [[Emacs setup]]
