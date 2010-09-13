@@ -68,7 +68,7 @@ h2. Code walking macros
      (cons (if (== head from) to head) 
            (replace from to tail)))))
 
-; replace self with adefun in syntax tree.
+; Walks the syntax tree, replacing "self" with the function name.
 (defmacro adefun
   ((fn . (args . es))
    (let ((new_es (replace 'self fn es)))
