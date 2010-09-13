@@ -1,3 +1,5 @@
 This part is based on the "Get started" page. If you have created a folder and a make file we can start trying out some basic macros. After you read through this page you will have a picture of how to develop macros with Lfe.
 
-* slurp + macroexpand example
+* slurp 
+* macroexpand example
+* ,@
