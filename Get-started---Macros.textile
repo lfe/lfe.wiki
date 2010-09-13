@@ -52,7 +52,7 @@ h2. Anaphoric macros
 </pre>
 Anaphoric macros capture some value so we don't need to calculate it twice. 
 
-h2. Codewalking macros
+h2. Code walking macros
 
 <pre>
 (defmodule codewalk
