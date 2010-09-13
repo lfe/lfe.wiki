@@ -1,0 +1,32 @@
+h2. Install LFE
+
+<pre>
+  git clone\t git://github.com/rvirding/lfe.git
+  cd lfe
+  make
+</pre>
+
+h2. First program
+
+Create a file named *hello.lfe* and type in:
+
+<pre>
+  (defmodule hello
+    (export (start 0)))
+
+  (defun start ()
+    (: io format '"Hello World!~n"))
+</pre>
+
+To compile is, start an Erlang shell with the path set to the LFE ebin directory:
+
+<pre>
+  # erl -pa ~/git/lfe/ebin
+  1>  lfe_comp:file(hello).
+  {ok,hello}
+
+  % Now, run it as usual:
+  2> hello:start().
+  Hello World!
+  ok
+</pre>
