@@ -56,6 +56,8 @@ Re-compile the module and make sure it is loaded, then run it:
 
 h2. First project
 
+Create project structure.
+
 <pre>
 mkdir -p myproject/src
 mkdir -p myproject/ebin
@@ -63,6 +65,8 @@ cd myproject
 cat > Makefile
 </pre>
 
+Get Makefile from http://gist.github.com/96186
+<script src="http://gist.github.com/96186.js"></script>
 <pre>
 LFE_SRC   := $(wildcard src/*.lfe)
 LFE_BEAM  := $(LFE_SRC:src/%.lfe=ebin/%.beam)
