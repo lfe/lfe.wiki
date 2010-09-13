@@ -1,3 +1,5 @@
+If your Lisp is a bit rusty, then perhaps this "book":http://www.gigamonkeys.com/book/ can get you up to speed.
+
 h2. Install LFE
 
 <pre>
