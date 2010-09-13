@@ -69,9 +69,9 @@ Get Makefile from http://gist.github.com/96186
 
 <script src="http://gist.github.com/96186.js"></script>
 
-<pre>
-cat > src/hello.lfe
+src/hello.lfe
 
+<pre>
 (defmodule hello
   (export (start 0)))
 
