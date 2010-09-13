@@ -1,6 +1,7 @@
 Welcome to the LFE wiki!
 
 * [[Get started]]
+* [[Get started - Macros]]
 * [[Emacs setup]]
 * [[TODO list]]
 * [[Suggestions]]
