@@ -27,30 +27,7 @@ ok
 > (halt)
 </pre>
 
-h2. Anaphoric macros
 
-<pre>
-(defmodule anaphoric
-  (export (start 0)))
-
-(defmacro aif 
-  ((test . (a . '()))
-   `(let ((it ,test))
-      (case it 
-        ('true (progn ,a))
-        (_ it))))
-  ((test . (a . (b . '())))
-  `(let ((it ,test))
-     (case it 
-       ('true (progn ,a))
-       (_ (progn ,b))))))
-
-(defun start () 
-  (: lists map (lambda (x) (aif x 10))  (list 1 'true 3)))
-
-;> (1 10 3)
-</pre>
-Anaphoric macros capture some value so we don't need to calculate it twice. 
 
 h2. Code walking macros
 
@@ -75,12 +52,12 @@ h2. Code walking macros
    `(defun ,fn ,args ,@new_es))))
 
 ; A function that call it self without using its function name.
-(adefun sd (x) 
+(adefun countdown (x) 
         (if (== x 0) 
             '()
             (cons x (self (- x 1)))))
 
-;> (sd 10)
+;> (countdown 10)
 ;(10 9 8 7 6 5 4 3 2 1)  
 </pre>
 
@@ -106,11 +83,11 @@ Ref: http://www.catonmat.net/blog/derivation-of-ycombinator/
  (apply (fun y 1) 
         (list 
          (lambda (len)
-           (lambda (lis)
-             (if (== lis '())
+           (lambda (li)
+             (if (== li '())
                0
-               (+ 1 (apply len (list  (tl lis)))))))))
-(list '('a 'b 'c 'd)))
+               (+ 1 (apply len (list  (tl li)))))))))
+ (list '(a b c d)))
 
 ; 4
 </pre>
