@@ -11,10 +11,10 @@ This is a list of things which should probably be done!
 ----
 Wiki Todo List
 
-faq
+- FAQ, needed?
 
-pattern-matching
+- Pattern-matching
 
-macro
+- Macro, is lfe wiki the right place?
 
-gensym
+- Gensym
