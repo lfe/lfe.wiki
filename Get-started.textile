@@ -18,7 +18,7 @@ Create a file named *hello.lfe* and type in:
     (: io format '"Hello World!~n"))
 </pre>
 
-To compile is, start an Erlang shell with the path set to the LFE ebin directory:
+To compile it; start an Erlang shell with the path set to the LFE ebin directory:
 
 <pre>
   # erl -pa ~/git/lfe/ebin
