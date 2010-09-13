@@ -3,3 +3,7 @@ This is a list of things which should probably be done!
 - Move the Emacs lfe-mode.elc file out of sources into a better dir.
 
 - A better interface to the LFE i/o functions.
+
+- Support -define macros e.g. MODULE so we can use the glory of hot-swapping-in code.
+
+- Make sure Dyalizer works well with LFE.
