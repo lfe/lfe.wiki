@@ -96,7 +96,7 @@ A Y combinator let anonymous function call itself. With the help of an argument,
 
 h2. Poor mans SLIME (courtesy 'cadar)
 
-Create a shell script in your top LFE dir, like:
+Create a shell script in your top LFE dir and name it *run*, like:
 
 <pre>
 #!/bin/bash
