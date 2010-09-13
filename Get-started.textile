@@ -41,7 +41,7 @@ Write a recursive function *len*. Remember to export it:
 
 <pre>
   (defmodule hello
-    (export (start 0) (len 1)))
+    (export (len 1)))
 
   (defun len (l)
     (if (== l ()) 0
