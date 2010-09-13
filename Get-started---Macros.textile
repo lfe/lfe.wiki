@@ -50,7 +50,7 @@ h2. Anaphoric macros
 
 ;> (1 10 3)
 </pre>
-Anaphoric macros capture a some value so we don't need to calculate it twice. 
+Anaphoric macros capture some value so we don't need to calculate it twice. 
 
 h2. Codewalking macros
 
@@ -82,4 +82,4 @@ h2. Codewalking macros
 ;(10 9 8 7 6 5 4 3 2 1)  
 </pre>
 
-Codewalking change the syntax tree before executing.
+Codewalking change the syntax tree.
