@@ -1,5 +1,6 @@
 
 
+
 h2. First macro
 
 Create a file named *hello.lfe* and type in:
