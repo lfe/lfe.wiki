@@ -93,3 +93,38 @@ Ref: http://www.catonmat.net/blog/derivation-of-ycombinator/
 </pre>
 
 A Y combinator let anonymous function call itself. With the help of an argument, which is itself.
+
+h2. Poor mans SLIME (courtesy 'cadar)
+
+Create a shell script in your top LFE dir, like:
+
+<pre>
+#!/bin/bash
+
+function run {
+    screen -X stuff "$1"
+    sleep 0.02
+}
+
+run $"$(cat myhistory)"
+run $'\n'
+</pre>
+
+Then add to your *~/.emacs*:
+
+<pre>
+(global-set-key (kbd "<f12>") 'my-save-and-compile)
+(defun my-save-and-compile ()
+  (interactive "")
+  (save-buffer 0)
+  (compile "./run"))
+</pre>
+
+Now, if you run your LFE REPL in a screen session, you can eval your content in your *myhistory* file
+from an Emacs buffer by pressing F12. Example:
+
+<pre>
+(slurp '"src/prelude.lfe")
+(: prelude take 3 '(1 2 3 4 5 6))
+; ...now press F12 and watch the above be evaluated in your REPL...
+</pre>
