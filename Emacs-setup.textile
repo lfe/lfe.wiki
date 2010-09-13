@@ -1,12 +1,9 @@
 Put the following in your *~/.emacs*:
 
 <pre>
-  ;; lfe-mode
-  ;; Set lfe-dir to point to where the lfe sources are.
-  (defvar lfe-dir (concat (getenv "HOME") "/git/lfe/src"))
+  ;; LFE mode.
+  ;; Set lfe-dir to point to where the lfe emacs files are.
+  (defvar lfe-dir (concat (getenv "HOME") "/git/lfe/emacs"))
   (setq load-path (cons lfe-dir load-path))
-  (autoload 'lfe-mode "lfe-mode" "Major mode for editing LFE code." t)
-  (let ((a '("\\.lfe\\'" . lfe-mode)))
-    (or (assoc (car a) auto-mode-alist)
-        (setq auto-mode-alist (cons a auto-mode-alist))))
+  (require 'lfe-start)
 </pre>
