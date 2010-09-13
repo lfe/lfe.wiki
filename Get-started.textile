@@ -30,3 +30,25 @@ To compile it; start an Erlang shell with the path set to the LFE ebin directory
   Hello World!
   ok
 </pre>
+
+h2. Second program
+
+Write a recursive function *len*. Remember to export it:
+
+<pre>
+  (defmodule hello
+    (export (start 0) (len 1)))
+
+  (defun len (l)
+    (if (== l ()) 0
+        (+ 1 (len (cdr l)))))
+</pre>
+
+Re-compile the module and make sure it is loaded, then run it:
+
+<pre>
+  3> lfe_comp:file(hello,[load]).
+  {ok,hello}
+  4> hello:len([1,2,3,4]).       
+  4
+</pre>
