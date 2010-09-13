@@ -19,15 +19,5 @@ Create a file named *hello.lfe* and type in:
 Script
 <pre>
 $ erl -noshell -noinput -s lfe_boot start -pa ~/lfe/ebin
-$ erl -noshell -noinput -s lfe_boot start -pa ~/lfe/ebin
-Erlang R13B01 (erts-5.7.2) [source] [64-bit] [smp:2:2] [rq:2] [async-threads:0] [kernel-poll:false]
 
-LFE Shell V5.7.2 (abort with ^G)
-> (slurp '"hello.lfe")
-#(ok hello)
-> (: hello start)
-Hello World
-Hello Macro
-ok
-> (halt)
 </pre>
