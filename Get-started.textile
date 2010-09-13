@@ -64,7 +64,8 @@ cd myproject
 cat > Makefile
 </pre>
 
-Get Makefile from http://gist.github.com/96186
+Paste in the Makefile.
+(Use the "view raw" link below, we need to get the tabs right)
 
 <script src="http://gist.github.com/96186.js"></script>
 
