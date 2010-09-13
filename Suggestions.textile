@@ -3,3 +3,15 @@ This page contains suggestions for new things for LFE. Please comment.
 - Automatically convert atoms with ' -' in LFE to '_' in Erlang. This would make most Erlang functions look much more lispy. So what in LFE would look like list-to-atom would really be list_to_atom and we could write (list-to-atom x). If you explicitly wanted a ' -' in the atom you could quote it like atom\-with\-hyphens.
 
 I think it would make LFE look much better, but would be confusing?
+
+h2. Doc strings
+
+     (defun foo (x) 
+         "Bla bla...."
+         (progn  ...etc  ))
+
+In the generated beam module, two functions *function_docs/0* and *function_docs/1* would be added.
+On calling them they would return:
+
+    M:function_docs()  =>  [foo]    % a list of functions that have a doc string
+    M:function_docs(foo)  => "Bla bla...."
