@@ -9,6 +9,7 @@ h2. Install LFE
   make
 </pre>
 
+
 h2. First program
 
 Create a file named *hello.lfe* and type in:
@@ -58,6 +59,39 @@ Re-compile the module and make sure it is loaded, then run it:
 
 
 h2. First project
+
+
+h3. Using rebar
+
+<pre>
+mkdir myapp && cd myapp
+# get rebar[1], and copy standalone script to myapp folder.
+./rebar create-app appid=myapp
+</pre>
+[1] git clone http://github.com/basho/rebar.git
+
+Create rebar.config in myapp folder.
+
+<pre>
+{deps_dir, ["deps"]}.
+{deps, [
+        {lfe, "0.6", {git, "http://github.com/rvirding/lfe.git", ""}}
+       ]}.
+</pre>
+
+Download LFE source and compile with:
+
+<pre>
+./rebar get-deps
+./rebar compile
+erl -pa ebin -pa deps/lfe/ebin/ -noshell -s lfe_shell start
+LFE Shell V5.7.4 (abort with ^G)
+> (halt)
+</pre>
+
+Remember to add your first module to ./ebin/myapp.app.
+
+h3. Using make
 
 Create project structure.
 
