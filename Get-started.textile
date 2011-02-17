@@ -73,10 +73,10 @@ mkdir myapp && cd myapp
 Create rebar.config in myapp folder.
 
 <pre>
-{deps_dir, ["deps"]}.
-{deps, [
-        {lfe, "0.6.1", {git, "http://github.com/rvirding/lfe.git", {tag, "v0.6.1"}}}
-       ]}.
+{deps,                                                                                                                                                                            
+ [{lfe, "0.6.1",                                                                                                                                                                  
+   {git, "git://github.com/rvirding/lfe",                                                                                                                                         
+    {tag, "v0.6.1"}}}]}.
 </pre>
 
 Download LFE source and compile with:
