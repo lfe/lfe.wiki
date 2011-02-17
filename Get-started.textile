@@ -75,7 +75,7 @@ Create rebar.config in myapp folder.
 <pre>
 {deps_dir, ["deps"]}.
 {deps, [
-        {lfe, "0.6", {git, "http://github.com/rvirding/lfe.git", ""}}
+        {lfe, "0.6.1", {git, "http://github.com/rvirding/lfe.git", {tag, "v0.6.1"}}}
        ]}.
 </pre>
 
