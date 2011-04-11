@@ -23,3 +23,11 @@ On calling them they would return:
     M:function_docs(foo)  => "Bla bla...."
 </code>
 </pre>
+
+h2. Macro Expansion in Match-Lambda Clauses
+
+If I understand correctly, currently macros are expanded in 1. top-level clauses 2. pattern matches 3. bodies. Thus, if you want to define both a pattern match and a body with a macro, you must use a top-level defun-defining macro. 
+
+Doing macro expansion in clauses would allow side effects and extra processing to be attached to pattern matches: pattern match syntax, for more advanced/side effectful code.
+
+Top of the head example would be a pattern-matching packet parser that range checks inputs and prints a warning if out of range.
