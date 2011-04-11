@@ -31,3 +31,12 @@ If I understand correctly, currently macros are expanded in 1. top-level clauses
 Doing macro expansion in clauses would allow side effects and extra processing to be attached to pattern matches: pattern match syntax, for more advanced/side effectful code.
 
 Top of the head example would be a pattern-matching packet parser that range checks inputs and prints a warning if out of range.
+
+h2. Curly-Infix, and Modern-Expressions
+
+* Extend the syntax with infix operators when in curly brackets. Example: (: math sqrt {{x1 * y1} + {x2 * y2}})
+* Treat atoms prefixing an expression as the first term of the expression. Example: {log(x) / log(y)}
+
+Seems like an unpopular choice with Lisp fans, but they're probably not the target audience anyway - and it would make LFE very competitive with Erlang as far as code readability goes!
+
+See http://www.dwheeler.com/readable/ for detailed description.
