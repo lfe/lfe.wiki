@@ -24,6 +24,16 @@ On calling them they would return:
 </code>
 </pre>
 
+h2. Ditch Multi-Expression Bodies
+
+The core forms tend to take multiple expressions as the "body", evaluated sequentially but only the result of the last one being returned. This approach seems to stem from other Lisp implementations, and has two problems:
+
+1. It relies on side effects. Expressions preceding the last one are only useful if they have side effects, and expressions that exist only for their side effects are very rare in well-written Erlang. At a minimum, the return value must be pattern matched against 'ok'. This is clearly seen in LFE code, where side effects are usually carried out in a let* rather than a progn.
+
+2. It complicates syntax, necessitating separate styles for pattern matches and non-pattern matches. This steepens the learning curve and makes code look more intimidating - for no particular benefit, due to 1.
+
+The latter can be fixed with new macros (I'm putting together a Clojure-like defn and fn as I write this) but the first is a subtle property of well-written Erlang code, and much harder to encourage.
+
 h2. Macro Expansion in Match-Lambda Clauses
 
 If I understand correctly, currently macros are expanded in 1. top-level clauses 2. pattern matches 3. bodies. Thus, if you want to define both a pattern match and a body with a macro, you must use a top-level defun-defining macro. 
