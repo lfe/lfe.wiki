@@ -34,6 +34,8 @@ The core forms tend to take multiple expressions as the "body", evaluated sequen
 
 The latter can be fixed with new macros (I'm putting together a Clojure-like defn and fn as I write this) but the first is a subtle property of well-written Erlang code, and much harder to encourage.
 
+**COMMENT:** I think this is an interesting idea but it entails changes in many places. There are a number of core forms which use this: @lambda@, @match-lambda@, @case@, @receive@, @try@ and @progn@ :-) , and also many of the pre-defined macros like @cond@ and @lc@. Many macros generate such bodies without actually knowing anything about them. You would probably need to keep @progn@ (and @eval-when-compile@) for some cases. I would have nothing against such a change but what would users say?
+
 h2. Macro Expansion in Match-Lambda Clauses
 
 If I understand correctly, currently macros are expanded in 1. top-level clauses 2. pattern matches 3. bodies. Thus, if you want to define both a pattern match and a body with a macro, you must use a top-level defun-defining macro. 
