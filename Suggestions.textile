@@ -36,6 +36,13 @@ The latter can be fixed with new macros (I'm putting together a Clojure-like def
 
 **COMMENT:** I think this is an interesting idea but it entails changes in many places. There are a number of core forms which use this: @lambda@, @match-lambda@, @case@, @receive@, @try@ and @progn@ :-) , and also many of the pre-defined macros like @cond@ and @lc@. Many macros generate such bodies without actually knowing anything about them. You would probably need to keep @progn@ (and @eval-when-compile@) for some cases. I would have nothing against such a change but users accept it?
 
+**RE: COMMENT** There seem to be several categories:
+* Doing fine: @progn@ and @eval-when-compile@ are made for multiple side effects, and fill the role admirably.
+* No main body, works okay: @case@ @cond@ and @receive@ have only clauses. The clauses themselves can have multiple body expressions, which is unlikely to show up in functional code... But the main benefit I see to only allowing one body, is removing the brackets around the clause. And that breaks auto-indentation, which is probably a bad idea. I don't know whether only allowing one body-expression would encourage more functional code here.
+* Has main body, changes will break compatibility: @let@ and variants. I'm pretty sure @let*@ is second only to @defun@ in frequency of use, and almost never has >1 expression in the body. Restricting these to one body expression would significantly simplify indentation in a lot of code. (Can't think of an alternate syntax macro that would work. Try and emulate Haskell's (when body (p1 ...) (p2 ...) ...), but without the closure?)
+* Troubled, but extendable: @defun@, @lambda@, and @def-lambda@ suffer from separate syntaxes for pattern matches. New macros can be added to supplant them: "this":https://github.com/amtal/lfe_utils/blob/master/include/defn.lfe is my attempt. (I think I went overboard in stripping "unnecessary" brackets - clauses should probably be individual expressions for auto-indentation.)
+* Unclassified: I haven't figured out where @try@ and @lc@ fit in this. (Last I tried @try@ I think I noticed the User Guide having an extra set of brackets.)
+
 h2. Macro Expansion in Match-Lambda Clauses
 
 If I understand correctly, currently macros are expanded in 1. top-level clauses 2. pattern matches 3. bodies. Thus, if you want to define both a pattern match and a body with a macro, you must use a top-level defun-defining macro. 
