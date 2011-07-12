@@ -43,6 +43,10 @@ The latter can be fixed with new macros (I'm putting together a Clojure-like def
 * Troubled, but extendable: @defun@, @lambda@, and @def-lambda@ suffer from separate syntaxes for pattern matches. New macros can be added to supplant them: "this":https://github.com/amtal/lfe_utils/blob/master/include/defn.lfe is my attempt. (I think I went overboard in stripping "unnecessary" brackets - clauses should probably be individual expressions for auto-indentation.)
 * Unclassified: I haven't figured out where @try@ and @lc@ fit in this. (Last I tried @try@ I think I noticed the User Guide having an extra set of brackets.)
 
+h2. Compile Warnings and Errors from Macros
+
+Some library call or convention to stop compilation and tell the user they've got the wrong syntax. Currently error and throw work, but are fairly ugly. (And I don't think rebar likes it when compile workers crash. It seems to eat their error messages.)
+
 h2. Macro Expansion in Match-Lambda Clauses
 
 If I understand correctly, currently macros are expanded in 1. top-level clauses 2. pattern matches 3. bodies. Thus, if you want to define both a pattern match and a body with a macro, you must use a top-level defun-defining macro. 
