@@ -3,6 +3,7 @@ Welcome to the LFE wiki!
 * [[Get started]]
 * [[Get started - Macros]]
 * [[Emacs setup]]
+* [[Vim setup]]
 * [[TODO list]]
 * [[Suggestions]]
 
