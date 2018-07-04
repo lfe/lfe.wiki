@@ -1,6 +1,6 @@
-##Step 1. Install Pathogen for Vim
+## Step 1. Install Pathogen for Vim
 
-####Get Pathogen
+### Get Pathogen
 https://github.com/tpope/vim-pathogen
 
 ```bash
@@ -8,14 +8,14 @@ $ mkdir -p ~/.vim/autoload ~/.vim/bundle && \
 $ curl -LSso ~/.vim/autoload/pathogen.vim https://tpo.pe/pathogen.vim
 ```
 
-####Add one line to your `~/.vimrc`
+### Add one line to your `~/.vimrc`
 
 ```
 execute pathogen#infect()
 syntax on
 ```
 
-##Step 2. Install Vim for LFE
+## Step 2. Install Vim for LFE
 
 https://github.com/lfe-support/vim-lfe
 
@@ -24,4 +24,4 @@ $ cd ~/.vim/bundle
 $ git clone https://github.com/lfe/vim-lfe.git
 ```
 
-##Step 3. Done!
+## Step 3. Done!
